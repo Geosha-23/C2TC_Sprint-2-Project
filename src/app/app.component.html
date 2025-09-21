@@ -1,29 +1,67 @@
 <div class="">
   <div style="height:100vh;">
     <div class="">
-      <div class="shadow w-20 p-5 position-absolute top-50 start-50 translate-middle">
-        <form #registerForm="ngForm" (ngSubmit)="register(registerForm)">
-          <h4 class="display-6 text-center py-2">Shop Owner Database</h4>
+      <div class="shadow w-50 p-5 position-absolute top-50 start-50 translate-middle">
+        <form #collegeForm="ngForm" (ngSubmit)="addCollege(collegeForm)">
+          <h4 class="display-6 text-center py-2">College Service</h4>
           
+          <!-- College Name -->
           <div class="">
-            <label for="ownername">Name</label>
-            <div class="">
-              <input id="ownername" required #ownername="ngModel" ngModel name="ownername" type="text"
-                class="form-control" placeholder="Enter your name">
-              <div *ngIf="ownername.invalid && ownername.touched">
-                <small class="text-danger" *ngIf="ownername.errors?.['required']">Required</small>
-              </div>
+            <label for="collegename">College Name</label>
+            <input id="collegename" required #collegename="ngModel" ngModel name="collegename" type="text"
+              class="form-control" placeholder="Enter college name">
+            <div *ngIf="collegename.invalid && collegename.touched">
+              <small class="text-danger">Required</small>
             </div>
           </div><br>
-          
+
+          <!-- College Code -->
           <div class="">
-            <label for="address">Address</label>
-            <div class="">
-              <input id="address" required #address="ngModel" ngModel name="address" type="text"
-                class="form-control" placeholder="Enter your address">
-              <div *ngIf="address.invalid && address.touched">
-                <small class="text-danger" *ngIf="address.errors?.['required']">Required</small>
-              </div>
+            <label for="collegecode">College Code</label>
+            <input id="collegecode" required #collegecode="ngModel" ngModel name="collegecode" type="number"
+              class="form-control" placeholder="Enter college code">
+            <div *ngIf="collegecode.invalid && collegecode.touched">
+              <small class="text-danger">Required</small>
+            </div>
+          </div><br>
+
+          <!-- Location -->
+          <div class="">
+            <label for="location">Location</label>
+            <input id="location" required #location="ngModel" ngModel name="location" type="text"
+              class="form-control" placeholder="Enter location">
+            <div *ngIf="location.invalid && location.touched">
+              <small class="text-danger">Required</small>
+            </div>
+          </div><br>
+
+          <!-- Established Year -->
+          <div class="">
+            <label for="establishedyear">Established Year</label>
+            <input id="establishedyear" required #establishedyear="ngModel" ngModel name="establishedyear" type="number"
+              class="form-control" placeholder="Enter established year">
+            <div *ngIf="establishedyear.invalid && establishedyear.touched">
+              <small class="text-danger">Required</small>
+            </div>
+          </div><br>
+
+          <!-- University Name -->
+          <div class="">
+            <label for="universityname">University Name</label>
+            <input id="universityname" required #universityname="ngModel" ngModel name="universityname" type="text"
+              class="form-control" placeholder="Enter university name">
+            <div *ngIf="universityname.invalid && universityname.touched">
+              <small class="text-danger">Required</small>
+            </div>
+          </div><br>
+
+          <!-- Contact -->
+          <div class="">
+            <label for="contact">Contact</label>
+            <input id="contact" required #contact="ngModel" ngModel name="contact" type="text"
+              class="form-control" placeholder="Enter contact number/email">
+            <div *ngIf="contact.invalid && contact.touched">
+              <small class="text-danger">Required</small>
             </div>
           </div><br>
   
@@ -35,66 +73,89 @@
     </div>
   </div><br>
 
-  <div class="mt-5">
+  <!-- Table -->
+  <div class="mt-5 container">
     <table class="table table-bordered">
       <thead>
         <tr>
-          <th>ID</th>
-          <th>Name</th>
-          <th>Address</th>
+          <th>College ID</th>
+          <th>College Name</th>
+          <th>College Code</th>
+          <th>Location</th>
+          <th>Established Year</th>
+          <th>University</th>
+          <th>Contact</th>
           <th>Edit</th>
           <th>Delete</th>
         </tr>
       </thead>
       <tbody>
-        <tr *ngFor="let owner of ownerDetails">
-          <td>{{owner.ownerid}}</td>
-          <td>{{owner.ownername}}</td>
-          <td>{{owner.address}}</td>
-          <td><button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModal" (click)="edit(owner)">Edit</button></td>
-          <td><button type="button" class="btn btn-danger" (click)="deleteOwner(owner)">Delete</button></td>
+        <tr *ngFor="let college of collegeDetails">
+          <td>{{college.collegeid}}</td>
+          <td>{{college.collegename}}</td>
+          <td>{{college.collegecode}}</td>
+          <td>{{college.location}}</td>
+          <td>{{college.establishedyear}}</td>
+          <td>{{college.universityname}}</td>
+          <td>{{college.contact}}</td>
+          <td><button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#updateModal" (click)="editCollege(college)">Edit</button></td>
+          <td><button type="button" class="btn btn-danger" (click)="deleteCollege(college)">Delete</button></td>
         </tr>
       </tbody>
     </table>
   </div>
 
-  <!-- Modal -->
-  <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <!-- Update Modal -->
+  <div class="modal fade" id="updateModal" tabindex="-1" aria-labelledby="updateModalLabel" aria-hidden="true">
     <div class="modal-dialog">
       <div class="modal-content">
         <div class="modal-header">
-          <h1 class="modal-title fs-5" id="exampleModalLabel">Update Owner</h1>
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          <h1 class="modal-title fs-5" id="updateModalLabel">Update College</h1>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
         </div>
         <div class="modal-body">
-          <form #updateForm="ngForm" (ngSubmit)="updateOwner()">
-            <h4 class="display-6 text-center py-2">Update Shop Owner</h4>
+          <form #updateForm="ngForm" (ngSubmit)="updateCollege()">
             
+            <!-- College Name -->
             <div class="">
-              <label for="ownername">Name</label>
-              <div class="">
-                <input id="ownername" required #ownername="ngModel" [(ngModel)]="ownerToUpdate.ownername" name="ownername" type="text"
-                  class="form-control" placeholder="Enter your name">
-                <div *ngIf="ownername.invalid && ownername.touched">
-                  <small class="text-danger" *ngIf="ownername.errors?.['required']">Required</small>
-                </div>
-              </div>
+              <label for="collegename">College Name</label>
+              <input id="collegename" required [(ngModel)]="collegeToUpdate.collegename" name="collegename" type="text" class="form-control">
             </div><br>
-            
+
+            <!-- College Code -->
             <div class="">
-              <label for="address">Address</label>
-              <div class="">
-                <input id="address" required #address="ngModel" [(ngModel)]="ownerToUpdate.address" name="address" type="text"
-                  class="form-control" placeholder="Enter your address">
-                <div *ngIf="address.invalid && address.touched">
-                  <small class="text-danger" *ngIf="address.errors?.['required']">Required</small>
-                </div>
-              </div>
+              <label for="collegecode">College Code</label>
+              <input id="collegecode" required [(ngModel)]="collegeToUpdate.collegecode" name="collegecode" type="number" class="form-control">
             </div><br>
-       
+
+            <!-- Location -->
+            <div class="">
+              <label for="location">Location</label>
+              <input id="location" required [(ngModel)]="collegeToUpdate.location" name="location" type="text" class="form-control">
+            </div><br>
+
+            <!-- Established Year -->
+            <div class="">
+              <label for="establishedyear">Established Year</label>
+              <input id="establishedyear" required [(ngModel)]="collegeToUpdate.establishedyear" name="establishedyear" type="number" class="form-control">
+            </div><br>
+
+            <!-- University Name -->
+            <div class="">
+              <label for="universityname">University Name</label>
+              <input id="universityname" required [(ngModel)]="collegeToUpdate.universityname" name="universityname" type="text" class="form-control">
+            </div><br>
+
+            <!-- Contact -->
+            <div class="">
+              <label for="contact">Contact</label>
+              <input id="contact" required [(ngModel)]="collegeToUpdate.contact" name="contact" type="text" class="form-control">
+            </div><br>
+
             <div class="form-group text-center">
               <input class="btn btn-primary" type="submit" value="Update">
             </div>
+
           </form>
         </div>
       </div>

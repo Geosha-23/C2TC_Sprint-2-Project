@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { NgForm } from '@angular/forms';
-import { OwnerService } from './owner.service';
+import { CollegeService } from './college.service';
 
 @Component({
   selector: 'app-root',
@@ -8,18 +8,19 @@ import { OwnerService } from './owner.service';
   styleUrls: ['./app.component.scss']
 })
 export class AppComponent {
-  title = 'owner-module';
+  title = 'college-module';
 
-  constructor(private ownerService: OwnerService) {
-    this.getOwnerDetails();
+  constructor(private collegeService: CollegeService) {
+    this.getCollegeDetails();
   }
 
-  register(registerForm: NgForm) {
-    this.ownerService.registerOwner(registerForm.value).subscribe(
+  // Add / Register new college
+  addCollege(collegeForm: NgForm) {
+    this.collegeService.registerCollege(collegeForm.value).subscribe(
       (resp: any) => {
         console.log(resp);
-        registerForm.reset();
-        this.getOwnerDetails();
+        collegeForm.reset();
+        this.getCollegeDetails();
       },
       (err: any) => {
         console.log(err);
@@ -27,11 +28,12 @@ export class AppComponent {
     );
   }
 
-  getOwnerDetails() {
-    this.ownerService.getOwners().subscribe(
+  // Get all college records
+  getCollegeDetails() {
+    this.collegeService.getColleges().subscribe(
       (resp) => {
         console.log(resp);
-        this.ownerDetails = resp;
+        this.collegeDetails = resp;
       },
       (err) => {
         console.log(err);
@@ -39,13 +41,15 @@ export class AppComponent {
     );
   }
 
-  ownerDetails = null as any;
+  // Store all college data
+  collegeDetails: any = [];
 
-  deleteOwner(owner: any) {
-    this.ownerService.deleteOwner(owner.ownerid).subscribe(
+  // Delete a college
+  deleteCollege(college: any) {
+    this.collegeService.deleteCollege(college.collegeid).subscribe(
       (resp) => {
         console.log(resp);
-        this.getOwnerDetails();
+        this.getCollegeDetails();
       },
       (err) => {
         console.log(err);
@@ -53,21 +57,28 @@ export class AppComponent {
     );
   }
 
-  ownerToUpdate = {
-    ownerid: null as any,
-    ownername: "",
-    address: ""
+  // Data for updating a college
+  collegeToUpdate = {
+    collegeid: null as any,
+    collegename: "",
+    collegecode: null as any,
+    location: "",
+    establishedyear: null as any,
+    universityname: "",
+    contact: ""
   };
 
-  edit(owner: any) {
-    this.ownerToUpdate = { ...owner };
+  // Fill update form with existing values
+  editCollege(college: any) {
+    this.collegeToUpdate = { ...college };
   }
 
-  updateOwner() {
-    this.ownerService.updateOwner(this.ownerToUpdate).subscribe(
+  // Update an existing college
+  updateCollege() {
+    this.collegeService.updateCollege(this.collegeToUpdate).subscribe(
       (resp) => {
         console.log(resp);
-        this.getOwnerDetails();
+        this.getCollegeDetails();
       },
       (err) => {
         console.log(err);

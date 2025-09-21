@@ -1,0 +1,100 @@
+/* Full page gradient background */
+body, html {
+  height: 100%;
+  margin: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #6a11cb, #2575fc);
+  background-attachment: fixed;
+}
+
+/* Centered form card */
+.shadow {
+  background: #ffffff;
+  border-radius: 15px;
+  padding: 30px;
+  box-shadow: 0px 8px 20px rgba(0, 0, 0, 0.25);
+  transition: transform 0.2s ease-in-out;
+}
+
+.shadow:hover {
+  transform: translateY(-5px);
+}
+
+/* Form heading */
+h4.display-6 {
+  font-weight: bold;
+  color: #2575fc;
+}
+
+/* Input fields */
+.form-control {
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  padding: 10px 12px;
+  transition: border-color 0.2s;
+}
+
+.form-control:focus {
+  border-color: #2575fc;
+  box-shadow: 0 0 5px rgba(37, 117, 252, 0.5);
+}
+
+/* Buttons */
+.btn-primary {
+  background: linear-gradient(45deg, #6a11cb, #2575fc);
+  border: none;
+  border-radius: 25px;
+  padding: 10px 25px;
+  font-weight: 500;
+  transition: all 0.3s;
+}
+
+.btn-primary:hover {
+  background: linear-gradient(45deg, #2575fc, #6a11cb);
+  transform: scale(1.05);
+}
+
+.btn-danger {
+  border-radius: 25px;
+  padding: 8px 18px;
+  font-weight: 500;
+}
+
+/* Table styling */
+.table {
+  background: #ffffff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0px 6px 15px rgba(0, 0, 0, 0.2);
+}
+
+.table thead {
+  background: linear-gradient(45deg, #6a11cb, #2575fc);
+  color: #fff;
+  font-weight: bold;
+  text-align: center;
+}
+
+.table tbody tr:hover {
+  background-color: rgba(37, 117, 252, 0.08);
+  cursor: pointer;
+}
+
+.table td, 
+.table th {
+  padding: 12px;
+  vertical-align: middle;
+}
+
+/* Modal styling */
+.modal-content {
+  border-radius: 15px;
+  box-shadow: 0px 6px 20px rgba(0, 0, 0, 0.25);
+}
+
+.modal-header {
+  background: linear-gradient(45deg, #6a11cb, #2575fc);
+  color: #fff;
+  border-top-left-radius: 15px;
+  border-top-right-radius: 15px;
+}
